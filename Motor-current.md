@@ -1,0 +1,39 @@
+# 1 Spreadcycle
+```
+tmc.setCurrent(800)
+tmc.setInterpolation(False)
+tmc.setSpreadCycle(True)
+tmc.setMicrosteppingResolution(2)
+```
+<img width="403" alt="TMC2209_osci1" src="https://user-images.githubusercontent.com/8201379/165305692-b8bfdf4a-3622-4130-a1ee-59e4516e1f93.png">
+
+# 2 Stealthchop
+```
+tmc.setCurrent(800)
+tmc.setInterpolation(False)
+tmc.setSpreadCycle(False)
+tmc.setMicrosteppingResolution(2)
+```
+
+<img width="403" alt="TMC2209_osci2" src="https://user-images.githubusercontent.com/8201379/165305697-08cc0666-fcc8-410d-aa19-64d92727c395.png">
+
+# 3 Interpolation
+```
+tmc.setCurrent(800)
+tmc.setInterpolation(True)
+tmc.setSpreadCycle(True)
+tmc.setMicrosteppingResolution(2)
+```
+
+<img width="403" alt="TMC2209_osci3" src="https://user-images.githubusercontent.com/8201379/165305702-10c86546-5cff-4376-ac42-c8a600860506.png">
+
+# 4 low current
+```
+tmc.setCurrent(200)
+tmc.setInterpolation(False)
+tmc.setSpreadCycle(True)
+tmc.setMicrosteppingResolution(2)
+```
+
+<img width="403" alt="TMC2209_osci4" src="https://user-images.githubusercontent.com/8201379/165305705-ae5fa8b3-20b7-415f-8305-70001638a901.png">
+
