@@ -73,3 +73,23 @@ function | sync +<br /> reserved | 8 bit <br />master addr | RW + 7 bit <br />re
 -- | -- | -- | -- | -- | --
 **bytes** | 0 | 1 | 2 | 3-6 | 7
 **example** | 05 | ff | 06 | 21 00 02 41 | 9d
+
+the 4 data bytes `21 00 02 41` are in binary `00100001000000000000001001000001`
+
+table from the TMC2209 datasheet
+0x06 IOIN Register:
+Bit | Input
+-- | --
+0 | ENN
+1 | 0
+2 | MS1
+3 | MS2
+4 | DIAG
+5 | 0
+6 | PDN_UART
+7 | STEP
+8 | SPREAD_EN
+9 | DIR
+24-31 | Version
+
+So as an example the first received data bit is 1 and that means, that the ENN pin is on a HIGH level, which indicates, that the motor current output is disabled.
