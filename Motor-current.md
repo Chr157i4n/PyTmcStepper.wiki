@@ -2,6 +2,7 @@
 
 [trinamic.com - microstepping](https://www.trinamic.com/technology/motor-control-technology/microstepping)
 
+In the following oscilloscope diagrams the yellow signal is the step signale. Every pulse moves the motor one microstep. The blue curve is the motor current from one of the motor coils. The current in the other coil looks the same, but has a phase shift.
 
 # 1 Spreadcycle
 SpreadCycle™ PWM Chopper is the basic chopper mode for the TMC2209
@@ -14,7 +15,7 @@ tmc.setMicrosteppingResolution(2)
 <img width="403" alt="TMC2209_osci1" src="https://user-images.githubusercontent.com/8201379/165305692-b8bfdf4a-3622-4130-a1ee-59e4516e1f93.png">
 
 # 2 Stealthchop
-StealthChop™ Voltage Chopper is a more advanced chopper mode on the TMC2209. It is more quiet than the SpreadCycle mode, but less capable for high dynamics and high speeds.
+StealthChop™ Voltage Chopper is a more advanced chopper mode on the TMC2209. It is more quiet than the SpreadCycle mode, but less capable for high dynamics and high speeds. If the load on the motor is not too high this is the chopper mode, that should be used.
 ```
 tmc.setCurrent(800)
 tmc.setInterpolation(False)
@@ -25,6 +26,8 @@ tmc.setMicrosteppingResolution(2)
 <img width="403" alt="TMC2209_osci2" src="https://user-images.githubusercontent.com/8201379/165305697-08cc0666-fcc8-410d-aa19-64d92727c395.png">
 
 # 3 Fullstepping
+In Fullstepping only a sequence of 4 different polarities of both motor coils is beeing used. When using microstepping the motor coils there are more steps in between in which the coils are partially energized.
+With microstepping the movement gets smoother, but some torque will be lost.
 ```
 tmc.setCurrent(800)
 tmc.setInterpolation(False)
