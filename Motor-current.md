@@ -39,7 +39,7 @@ tmc.setMicrosteppingResolution(1)
 
 
 # 4 Interpolation
-The TMC2209 has the capability to interpolate the steps from the Raspberry Pi up to 256 microstepping. The Raspberry Pi with Python is not fast enough for native 256 microsteppingwith reasonable speeds, so this is a good possibility to get much smoother motor movement.
+The TMC2209 has the capability to interpolate the steps from the Raspberry Pi up to 256 microstepping. The Raspberry Pi with Python is not fast enough for native 256 microstepping with reasonable speeds, so this is a good possibility to get much smoother motor movement.
 ```
 tmc.setCurrent(800)
 tmc.setInterpolation(True)
