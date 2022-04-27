@@ -99,7 +99,7 @@ The source code for the UART communication is in the [TMC_2209_uart.py file](htt
 
 These arrays are being used for the UART communication bytes.
 ```
-rFrame  = [0x55, 0, 0, 0  ]
+rFrame  = [0x55, 0, 0, 0 ]
 wFrame  = [0x55, 0, 0, 0 , 0, 0, 0, 0 ]
 ```
 ## Write Access
