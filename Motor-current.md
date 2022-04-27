@@ -22,7 +22,18 @@ tmc.setMicrosteppingResolution(2)
 
 <img width="403" alt="TMC2209_osci2" src="https://user-images.githubusercontent.com/8201379/165305697-08cc0666-fcc8-410d-aa19-64d92727c395.png">
 
-# 3 Interpolation
+# 3 Fullstepping
+```
+tmc.setCurrent(800)
+tmc.setInterpolation(False)
+tmc.setSpreadCycle(True)
+tmc.setMicrosteppingResolution(1)
+```
+
+<img width="403" alt="TMC2209_osci5" src="https://user-images.githubusercontent.com/8201379/165580462-e703b39f-9c83-46b0-88c2-e7d6d1d4edc9.png">
+
+
+# 4 Interpolation
 The TMC2209 has the capability to interpolate the steps from the Raspberry Pi up to 256 microstepping. The Raspberry Pi with Python is not fast enough for native 256 microsteppingwith reasonable speeds, so this is a good possibility to get much smoother motor movement.
 ```
 tmc.setCurrent(800)
@@ -33,7 +44,7 @@ tmc.setMicrosteppingResolution(2)
 
 <img width="403" alt="TMC2209_osci3" src="https://user-images.githubusercontent.com/8201379/165305702-10c86546-5cff-4376-ac42-c8a600860506.png">
 
-# 4 low current
+# 5 low current
 ```
 tmc.setCurrent(200)
 tmc.setInterpolation(False)
