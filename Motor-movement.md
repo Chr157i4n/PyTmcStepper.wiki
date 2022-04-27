@@ -5,11 +5,10 @@ For both methods, the EN pins needs to be used to enable the motor current outpu
 The normal way to drive a stepper with a stepper driver, which all stepper driver boards support, is the STEP/DIR interface. After enabling the motor current output with the EN pin. The STEP pin can be used to move the motor. Each time a pulse is send to the driver on the STEP pin, the motor moves one step (one µstep). With the DIR pin the direction of this movement can be inverted.
 
 In order to get to high velocities, an acceleration is needed.
-The code for getting a speed profile for stepper motor is from the AccelStepper library:
-https://www.airspayce.com/mikem/arduino/AccelStepper/
+The code for getting a speed profile for stepper motor is from the [AccelStepper](https://www.airspayce.com/mikem/arduino/AccelStepper).
 
-Which is based on the theory "Generate stepper-motor speed profiles in real time" by David Austin:
-https://www.embedded.com/generate-stepper-motor-speed-profiles-in-real-time
+Which is based on the theory "[Generate stepper-motor speed profiles in real time](https://www.embedded.com/generate-stepper-motor-speed-profiles-in-real-time)" by David Austin.
+
 
 Basicly the time for each step is calulacted new after each step.
 
