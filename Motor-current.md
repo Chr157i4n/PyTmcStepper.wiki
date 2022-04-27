@@ -1,4 +1,6 @@
-[detailed Information about the TMC chopper modes](https://www.trinamic.com/technology/motor-control-technology/chopper-modes)
+[trinamic.com - chopper modes](https://www.trinamic.com/technology/motor-control-technology/chopper-modes)
+
+[trinamic.com - microstepping](https://www.trinamic.com/technology/motor-control-technology/microstepping)
 
 
 # 1 Spreadcycle
