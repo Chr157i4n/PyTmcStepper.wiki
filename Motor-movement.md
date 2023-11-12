@@ -18,12 +18,12 @@ This image shows the STEP pin signal. each pulse is 1µs long and the distance b
 <img width="403" alt="TMC2209_osci_deccel" src="https://user-images.githubusercontent.com/8201379/165303995-429f402b-382a-4755-b4b7-10ca5ae6c5d4.png">
 
 With these function the maximum speed and the acceleration of the speed profile can be set:
-```
+```python
 tmc.setAcceleration(2000)
 tmc.setMaxSpeed(500)
 ```
 after that `runToPositionSteps` or `runToPositionRevolutions` can be used to move the motor
-```
+```python
 tmc.runToPositionSteps(400)
 ```
 
@@ -31,21 +31,21 @@ tmc.runToPositionSteps(400)
 The other option to drive the motor is to use the VACTUAL register via UART.
 The TMC2209 driver has an integrated step pulse generator, which is controlled the VACTUAL register. But the TMC2209 has no velocity ramping, like the TMC5160, which is required in order to get high speeds. For that a software generated velocity ramping is required.
 According to the TMC2209 datasheet the value of VACTUAL is dependent on the clock frequency of the TMC. If no external oscillator is used the conversion factor is 0.715 to get steps per seconds.
-```
+```python
 tmc.setVActual(1000)
 ```
 will move the motor with a VACTUAL value of 1000 until a different value is beeing set.
 With the function `setVActual_rpm` and `setVActual_rps` the value is automatically converted to the correct VACTUAL value.
 The parameter `duration` or `revolutions` can be used to automatically stop the motor after the given time. In the case of revolutions as parameter the duration is calculated and applied based on the speed.
-```
+```python
 tmc.setVActual_rpm(30, revolutions=2)
 ```
 This will move the motor with 30 rpm (0,5 rps) 2 revolutions, so 4 seconds and is therefore exactly the same as:
-```
+```python
 tmc.setVActual_rpm(30, duration=4)
 ```
 To get high velocities the software velocity ramping can be used with:
-```
+```python
 tmc.setVActual_rpm(-120, duration=10, acceleration=500)
 ```
 This will start at a very low speed and will increase the speed in a loop until the desired speed is reached. This can be a bit choppy.
