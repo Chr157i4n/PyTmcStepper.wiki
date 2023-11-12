@@ -45,15 +45,18 @@ python3 -m tests.test_script_01_uart_connection
 
 #### [test_script_01_uart_connection.py](https://github.com/Chr157i4n/TMC2209_Raspberry_Pi/blob/main/tests/test_script_01_uart_connection.py)
 This only communicates with the TMC driver over UART. It should set some settings in the driver and then outputs the settings.
-When it outputs
-```TMC2209: UART Communication Error```
-, you need to check the UART-connection.
+When it outputs ```TMC2209: UART Communication Error```, you need to check the UART-connection.
 
 #### [test_script_02_pin_connection.py](https://github.com/Chr157i4n/TMC2209_Raspberry_Pi/blob/main/tests/test_script_02_pin_connection.py)
 This script enables the raspberry GPIO output for the dir, en and step pin and then checks the TMC driver register, 
 whether the driver sees them as HIGH or LOW. Because the enabled pin is activated for a short time, the motor current ouput
 will be also activated in this script for a short time.
-@@ -61,23 +61,23 @@ Pin EN:         OK
+This script should output: 
+
+```
+Pin DIR:        OK
+Pin STEP:       OK
+Pin EN:         OK
 ```
 if not, check the connection of the pin.
 
