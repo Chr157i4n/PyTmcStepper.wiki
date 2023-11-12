@@ -25,5 +25,19 @@ You can connect all drivers with the same connection to the TX Pin of the Raspbe
 by setting VACTUAL via UART all motors can be moved simultaneous without blocking the code and without using resources on the raspberry pi, but no accurate movement is possible with VACTUAL.
 
 ## STEP/DIR
-Currently in development on the dev-branch are functions to move several motor with the STEP/DIR interface with velocity ramping via threads simultaneously.
-see [test_script_07_threads.py](https://github.com/Chr157i4n/TMC2209_Raspberry_Pi/blob/dev/tests/test_script_07_threads.py)
+You can move several motor with the STEP/DIR interface with velocity ramping via threads simultaneously.
+see [test_script_07_threads.py](https://github.com/Chr157i4n/TMC2209_Raspberry_Pi/blob/main/tests/test_script_07_threads.py)
+
+This function can be used to move a motor x steps in a thread:
+```python
+run_to_position_steps_threaded(steps)
+```
+To wait for a motor to finish its movement use this function
+```python
+wait_for_movement_finished_threaded()
+```
+
+you cann also use this function to stop the threaded movement immediatly:
+```python
+stop()
+```
