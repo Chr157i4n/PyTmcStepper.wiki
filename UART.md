@@ -98,7 +98,7 @@ So as an example the first received data bit is 1 and that means, that the ENN p
 The source code for the UART communication is in the [TMC_2209_uart.py file](https://github.com/Chr157i4n/TMC2209_Raspberry_Pi/blob/main/src/TMC_2209/TMC_2209_uart.py)
 
 These arrays are being used for the UART communication bytes.
-```
+```python
 rFrame  = [0x55, 0, 0, 0 ]
 wFrame  = [0x55, 0, 0, 0 , 0, 0, 0, 0 ]
 ```
@@ -107,7 +107,7 @@ wFrame  = [0x55, 0, 0, 0 , 0, 0, 0, 0 ]
 
 When a write access is done, the TMC driver does not return anything, so in order to check whether the access was successful the IFCNT register can be checked. THE IFCNT register is a counter for every successful write access. This is automatically checked in the [write_reg_check function](https://github.com/Chr157i4n/TMC2209_Raspberry_Pi/blob/9d3b2064b2be12b0a561b90f5ea74cccae9dfc84/src/TMC_2209/TMC_2209_uart.py#L178-L193)
 
-```
+```python
 self.wFrame[1] = self.mtr_id
 self.wFrame[2] =  register | 0x80;  # set write bit
         
@@ -122,7 +122,7 @@ self.wFrame[7] = self.compute_crc8_atm(self.wFrame[:-1])
 [read_reg function](https://github.com/Chr157i4n/TMC2209_Raspberry_Pi/blob/9d3b2064b2be12b0a561b90f5ea74cccae9dfc84/src/TMC_2209/TMC_2209_uart.py#L86-L108)
 
 In a read access the CRC value of the reply datagram can be checked to verify the reply datagram. This is automatically done in the [read_int function](https://github.com/Chr157i4n/TMC2209_Raspberry_Pi/blob/9d3b2064b2be12b0a561b90f5ea74cccae9dfc84/src/TMC_2209/TMC_2209_uart.py#L116-L138)
-```
+```python
 self.rFrame[1] = self.mtr_id
 self.rFrame[2] = register
 self.rFrame[3] = self.compute_crc8_atm(self.rFrame[:-1])
