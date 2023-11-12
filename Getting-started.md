@@ -16,6 +16,14 @@ pip3 install bitstring
 ```
 sudo raspi-config
 ```
+<img src="https://github.com/Chr157i4n/TMC2209_Raspberry_Pi/assets/8201379/4284685a-5cbc-4e89-a947-5cc623f30d25" alt="raspi-config" width="50%"/>
+
+make sure that you disable the login shell over serial
+
+```
+Would you like a login shell to be accessible over serial?  --> No
+Would you like the serial port hardware to be enabled? --> Yes
+```
 
 ## Wiring
 Pin TMC2209 | connect to | Function
