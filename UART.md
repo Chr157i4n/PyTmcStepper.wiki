@@ -95,7 +95,7 @@ Bit | Input
 So as an example the first received data bit is 1 and that means, that the ENN pin is on a HIGH level, which indicates, that the motor current output is disabled.
 
 # Source Code
-The source code for the UART communication is in the [TMC_2209_uart.py file](https://github.com/Chr157i4n/TMC2209_Raspberry_Pi/blob/main/src/TMC_2209/TMC_2209_uart.py)
+The source code for the UART communication is in the [TMC_2209_uart.py file](https://github.com/Chr157i4n/TMC2209_Raspberry_Pi/blob/main/src/TMC_2209/_TMC_2209_uart.py)
 
 These arrays are being used for the UART communication bytes.
 ```python
