@@ -37,7 +37,7 @@ To wait for a motor to finish its movement use this function
 wait_for_movement_finished_threaded()
 ```
 
-you cann also use this function to stop the threaded movement immediatly:
+you can also use this function to stop the threaded movement immediatly:
 ```python
 stop()
 ```
