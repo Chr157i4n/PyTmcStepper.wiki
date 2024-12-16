@@ -1,7 +1,3 @@
-[trinamic.com - chopper modes](https://www.trinamic.com/technology/motor-control-technology/chopper-modes)
-
-[trinamic.com - microstepping](https://www.trinamic.com/technology/motor-control-technology/microstepping)
-
 In the following oscilloscope diagrams the yellow signal is the step signal. Every pulse moves the motor one microstep. The blue curve is the motor current from one of the motor coils. The current in the other coil looks the same, but has a phase shift.
 
 # 1 Spreadcycle
