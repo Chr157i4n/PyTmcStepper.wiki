@@ -74,45 +74,50 @@ You can run the demo scripts files from the main directory with
 python3 -m demo.demo_script_01_uart_connection
 ```
 
-### [test_script_01_uart_connection.py](https://github.com/Chr157i4n/TMC2209_Raspberry_Pi/blob/main/tests/test_script_01_uart_connection.py)
+### [demo_script_01_uart_connection.py](demo/demo_script_01_uart_connection.py)
+
 This only communicates with the TMC driver over UART. It should set some settings in the driver and then outputs the settings.
 When it outputs ```TMC2209: UART Communication Error```, you need to check the UART-connection.
 
-### [test_script_02_pin_connection.py](https://github.com/Chr157i4n/TMC2209_Raspberry_Pi/blob/main/tests/test_script_02_pin_connection.py)
-This script enables the raspberry GPIO output for the dir, en and step pin and then checks the TMC driver register, 
+### [demo_script_02_pin_connection.py](demo/demo_script_02_pin_connection.py)
+
+This script enables the raspberry GPIO output for the dir, en and step pin and then checks the TMC driver register,
 whether the driver sees them as HIGH or LOW. Because the enabled pin is activated for a short time, the motor current ouput
 will be also activated in this script for a short time.
-This script should output: 
-
-```
+This script should output:
 Pin DIR:        OK
 Pin STEP:       OK
 Pin EN:         OK
-```
 if not, check the connection of the pin.
 
-### [test_script_03_basic_movement.py](https://github.com/Chr157i4n/TMC2209_Raspberry_Pi/blob/main/tests/test_script_03_basic_movement.py)
+### [demo_script_03_basic_movement.py](demo/demo_script_03_basic_movement.py)
+
 This script should move the motor 6 times, one revolution back and forth.
 
-###  [test_script_04_stallguard.py](https://github.com/Chr157i4n/TMC2209_Raspberry_Pi/blob/main/tests/test_script_04_stallguard.py)
+### [demo_script_04_stallguard.py](demo/demo_script_04_stallguard.py)
+
 In this script the stallguard feature of the TMC2209 is beeing setup.
 A funtion will be called, if the driver detects a stall. The function stops the current movement.
 The motor will be moved 10 revolutions. If the movement is finished unhindered, the script outputs ```Movement finished successfully```.
 If you block the motor with pliers or something similar, the the motor will stop and the script outputs ```StallGuard!``` and ```Movement was not completed```
 
-###  [test_script_05_vactual.py](https://github.com/Chr157i4n/TMC2209_Raspberry_Pi/blob/main/tests/test_script_05_vactual.py)
+### [demo_script_05_vactual.py](demo/demo_script_05_vactual.py)
+
 VACTUAL allows moving the motor by UART control. It gives the motor velocity in +-(2^23)-1 [μsteps / t]
 
-###  [test_script_06_multiple_drivers.py](https://github.com/Chr157i4n/TMC2209_Raspberry_Pi/blob/main/tests/test_script_06_multiple_drivers.py)
+### [demo_script_06_multiple_drivers.py](demo/demo_script_06_multiple_drivers.py)
+
 Multiple drivers can be addressed via UART by setting different addresses with the MS1 and MS2 pins.
 Simultaneous movement of multiple motors can be done with threaded movement.
 
-###  [test_script_07_threads.py](https://github.com/Chr157i4n/TMC2209_Raspberry_Pi/blob/main/tests/test_script_07_threads.py)
+### [demo_script_07_threads.py](demo/demo_script_07_threads.py)
+
 In this script, the movement of a stepper with threads is shown. This can be used to do other task while moving a motor, or to move several motors simultaneous.
 
 ### [demo_script_08_log_to_file.py](demo/demo_script_08_log_to_file.py)
 
 This script shows how you can alter the formatting of the TMC2209 log messages and redirect the log output to a file called `tmc2209_log_file.log` that will be created in the current directory.
+
 
 \
 \
