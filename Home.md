@@ -1,8 +1,10 @@
-Welcome to the TMC2209_Raspberry_Pi wiki!
+Welcome to the PyTmcStepper wiki!
 
-This is a library to drive a stepper motor with a TMC2209 stepper driver and a Raspberry Pi
+This is a Python libary to drive a stepper motor with a Trinamic stepper driver and a single board computer like a Raspberry Pi 
 
-the Documentation of the TMC2209 can be found here:
-[TMC2209 Datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/TMC2209_datasheet_rev1.09.pdf)
+the Documentation of the supported drivers can be found here:
+- [TMC2208 Datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/TMC2202_TMC2208_TMC2224_datasheet_rev1.13.pdf)
+- [TMC2209 Datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/TMC2209_datasheet_rev1.09.pdf)
+- [TMC2240 Datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/tmc2240_datasheet.pdf)
 
-the code is also available on [PyPI](https://pypi.org/project/TMC-2209-Raspberry-Pi).
+the code is also available on [PyPI](https://pypi.org/project/PyTmcStepper).
