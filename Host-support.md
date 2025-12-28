@@ -20,13 +20,13 @@ With version 0.9 changes were made to support Micropython. Micropython does not 
 All external modules needed for Micropython are currently in the [repository subfolder](https://github.com/Chr157i4n/PyTmcStepper/tree/main/micropython/lib).
 
 ## MicroPico
-The VScode Addon MicroPico is being used to upload the lib to the Micropython Controller:
+The VScode Addon MicroPico can be used to upload the lib to the Micropython Controller:
 
 https://github.com/paulober/MicroPico
 
 https://marketplace.visualstudio.com/items?itemName=paulober.pico-w-go
 
-Before running a demo script, the lib and all external libs need to be uploaded to the board
+Before running a demo script, this lib and all external libs need to be uploaded to the board
 
 <img width="475" height="104" alt="grafik" src="https://github.com/user-attachments/assets/bbdf738d-89a7-4d51-8a41-0e7451ce6e7b" />
 <img width="881" height="147" alt="grafik" src="https://github.com/user-attachments/assets/2cf709ca-2725-45e5-8a9f-7ae04808170f" />
