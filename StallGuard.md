@@ -33,3 +33,43 @@ Monitoring the SG_Result value can be done with this function:
 test_stallguard_threshold(self, steps)
 ```
 It prints the current movement phase (accel, max_speed or decel) and the current SG_Result. Note that this is not synchronised with each step.
+
+# StallGuard demo
+There are already some videos about Stallguard:
+https://www.youtube.com/watch?v=TEkM0uLlkHU
+
+The 3D-printing files for that are available here:
+https://www.printables.com/model/1332530-sensorless-homing-in-python-rp2040-tmc2209
+
+you can use the following code for that demo
+```python
+def my_callback():
+    """StallGuard callback"""
+    tmc.tmc_mc.stop()
+
+
+tmc.set_stallguard_callback(
+    16, 50, my_callback
+)
+
+
+result = tmc.run_to_position_fullsteps(-200, MovementAbsRel.RELATIVE)
+
+if result is StopMode.HARDSTOP:
+    print("Endstop 1 found")
+    tmc.current_pos_fullstep = 0  # reset position to 0
+
+    result = tmc.run_to_position_fullsteps(200, MovementAbsRel.RELATIVE)
+
+    if result is StopMode.HARDSTOP:
+        print("Endstop 2 found")
+
+        middle = tmc.current_pos_fullstep // 2
+        tmc.run_to_position_fullsteps(middle, MovementAbsRel.ABSOLUTE)
+
+    else:
+        print("Endstop 2 not found")
+
+else:
+    print("Endstop 1 not found")
+```
