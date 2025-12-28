@@ -41,8 +41,9 @@ https://www.youtube.com/watch?v=TEkM0uLlkHU
 The 3D-printing files for that are available here:
 https://www.printables.com/model/1332530-sensorless-homing-in-python-rp2040-tmc2209
 
-you can use the following code for that demo.
-The motor is first moved 1 Revolution (-200 Steps) backwards. If this movement is completed without interruption the message "Endstop 1 not found" is being printed and the scripts ends. To actually find the Endstops and stop there, the callback function "my_callback" is assigned to StallGuard on Pin 16 with the threshold 50. If the driver detect a Stall/Endstop my_callback is being called and the movement stops immediatly. The main-thread detects this by reading the return value of run_to_position_fullsteps.
+You can use the following code for that demo.
+The motor is first moved 1 Revolution (-200 Steps) backwards. If this movement is completed without interruption the message "Endstop 1 not found" is being printed and the scripts ends.
+To actually find the Endstops and stop there, the callback function "my_callback" is assigned to StallGuard on Pin 16 with the threshold 50. If the driver detect a Stall/Endstop my_callback is being called and the movement stops immediatly. The main-thread detects this by reading the return value of run_to_position_fullsteps.
 After both Endstop where found, the script calculates the middle and moves to it.
 
 
