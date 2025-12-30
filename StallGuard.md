@@ -78,3 +78,36 @@ if result is StopMode.HARDSTOP:
 else:
     print("Endstop 1 not found")
 ```
+
+Alternatively, the following script, which uses do_homing, can also be used:
+
+```python
+result = tmc.do_homing(
+    diag_pin=16,
+    revolutions=-1,
+    threshold=50,
+)
+
+if result:
+    print("Endstop 1 found")
+    tmc.current_pos_fullstep = 0  # reset position to 0
+
+    result = tmc.do_homing(
+        diag_pin=16,
+        revolutions=1,
+        threshold=50,
+        cb_success=None,
+    )
+
+    if result:
+        print("Endstop 2 found")
+
+        middle = tmc.current_pos_fullstep // 2
+        tmc.run_to_position_fullsteps(middle, MovementAbsRel.ABSOLUTE)
+
+    else:
+        print("Endstop 2 not found")
+
+else:
+    print("Endstop 1 not found")
+```
